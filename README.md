@@ -1,56 +1,63 @@
-# Welcome to your Expo app 👋
+# Growly
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplikasi mobile dan web untuk manajemen kebiasaan harian, target pribadi, pencatatan keuangan sederhana, serta refleksi progres harian.
 
-## Get started
+## Fitur Utama
 
-1. Install dependencies
+- **Autentikasi**: Daftar akun, login, ubah nama profil, dan ubah kata sandi menggunakan Supabase Auth.
+- **Dashboard**: Ringkasan harian untuk progres habit, target aktif, keuangan bulan ini, level XP, dan insight mingguan.
+- **Habits**: Tambah/edit/hapus habit harian atau hari tertentu, check-in harian, penghitung streak, dan kalender riwayat bulanan.
+- **Goals**: Manajemen target dengan tenggat waktu, milestone otomatis/manual, serta tautan ke habit terkait.
+- **Finance**: Pencatatan pemasukan & pengeluaran dengan kategori kustom, budget bulanan, target tabungan, dan mode privasi nominal.
+- **Gamification**: Sistem XP, level, badge pencapaian, dan challenge mingguan.
+- **Insights**: Statistik mingguan & bulanan beserta grafik batang, breakdown kategori, dan ringkasan reflektif.
+- **Celebration Cards**: Kartu pencapaian yang dapat dikustomisasi (template, privasi nominal, catatan) dan dibagikan atau diunduh.
+- **Tema & Pengaturan**: Dukungan Light Mode & Dark Mode, reminder harian lokal, serta layout responsif untuk desktop/web.
+
+## Teknologi
+
+- React Native & Expo SDK 58 (TypeScript)
+- Expo Router
+- Supabase (Auth & PostgreSQL dengan Row Level Security)
+- `lucide-react-native` & `react-native-svg`
+- `@react-native-async-storage/async-storage`
+- `expo-notifications`, `react-native-view-shot`, `expo-sharing`, `expo-media-library`
+
+## Struktur Folder
+
+```
+src/
+├── app/            # Halaman Expo Router (auth, tabs, habits, goals, finance, rewards, insights, celebration)
+├── components/ui/  # Komponen UI reusable (Button, Card, Input, ScreenContainer, StateView)
+├── features/       # Modul fitur (auth, habits, goals, finance, gamification, insights, celebration, reminders)
+├── lib/            # Konfigurasi Supabase client & helper konfirmasi lintas platform
+├── theme/          # Design tokens dan ThemeContext (Light & Dark Mode)
+└── types/          # Definisi tipe TypeScript bersama
+```
+
+## Cara Menjalankan
+
+1. Install dependensi:
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. Salin `.env.example` menjadi `.env`, lalu isi kredensial proyek Supabase:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Isi variabel berikut di `.env`:
+   - `EXPO_PUBLIC_SUPABASE_URL`
+   - `EXPO_PUBLIC_SUPABASE_ANON_KEY`
+
+3. Jalankan aplikasi:
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+   - Tekan `w` untuk membuka versi Web di browser.
+   - Scan QR code menggunakan aplikasi **Expo Go** untuk menjalankan di Android/iOS.
